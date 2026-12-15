@@ -153,17 +153,17 @@ services.AddHttpClient<WebCrawlerService>();
 Now, use the services in your custom strategy to add the scraped content to the collection:
 
 ```csharp
-// ExampleSearchcollectioningStrategy.cs
+// ExampleSearchCollectionStrategy.cs
 
 private const string CRAWLER_CONTENT_FIELD_NAME = "Content";
 
-private readonly IWebPageQueryResultMapper webPageMapper;
+private readonly IContentQueryResultMapper webPageMapper;
 private readonly IContentQueryExecutor queryExecutor;
 private readonly WebScraperHtmlSanitizer htmlSanitizer;
 private readonly WebCrawlerService webCrawler;
 
-public ExampleSearchcollectioningStrategy(
-    IWebPageQueryResultMapper webPageMapper,
+public ExampleSearchCollectionStrategy(
+    IContentQueryResultMapper webPageMapper,
     IContentQueryExecutor queryExecutor,
     WebScraperHtmlSanitizer htmlSanitizer,
     WebCrawlerService webCrawler
@@ -175,14 +175,14 @@ public ExampleSearchcollectioningStrategy(
     this.webCrawler = webCrawler;
 }
 
-public override async Task<IEnumerable<JObject>> MapToTypesenseObjectsOrNull(ICollectionEventItemModel typesensePageItem)
+public override async Task<IEnumerable<TypesenseSearchResultModel>?> MapToTypesenseObjectsOrNull(ICollectionEventItemModel typesensePageItem)
 {
     // ...
 
     string content = "";
 
-    if (item is collectionEventWebPageItemModel webpageItem &&
-        string.Equals(collectionedModel.ContentTypeName, ArticlePage.CONTENT_TYPE_NAME, StringComparison.OrdinalIgnorecase))
+    if (typesensePageItem is CollectionEventWebPageItemModel webpageItem &&
+        string.Equals(webpageItem.ContentTypeName, ArticlePage.CONTENT_TYPE_NAME, StringComparison.OrdinalIgnoreCase))
     {
         // ...
 
@@ -190,14 +190,16 @@ public override async Task<IEnumerable<JObject>> MapToTypesenseObjectsOrNull(ICo
         content = htmlSanitizer.SanitizeHtmlDocument(rawContent);
     }
 
-    // Add the scraped content
-    var jObject = new JObject();
-    jObject["Content"] = content;
+    // Add the scraped content to the result model
+    var result = new DancingGoatSearchResultModel(webpageItem.ItemGuid.ToString("D"))
+    {
+        Content = content
+    };
 
     // Set other fields
     // ...
 
-    return document;
+    return [result];
 }
 
 // ...
