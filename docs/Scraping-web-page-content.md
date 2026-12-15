@@ -3,7 +3,7 @@
 Below is an example of how you can create a web page scraper to collection the content of a web page item that might be rendered
 using the Page Builder or related content.
 
-> Your `HttpClient.BaseAddress` needs to match the web page item's website channel baseUrl. In this example, the crawler only supports 1 website channel with a base URL stored in `appsettings.json`. You can extend this to pull this value dynamically from the channel settings of the solution. See `DefaultAlgoliaClient.GetAllWebsiteChannels` for an example query.
+> Your `HttpClient.BaseAddress` needs to match the web page item's website channel baseUrl. In this example, the crawler only supports 1 website channel with a base URL stored in `appsettings.json`. You can extend this to pull this value dynamically from the channel settings of the solution. Query the website channels from the Xperience API for this.
 
 ## Scraping services
 
@@ -175,7 +175,7 @@ public ExampleSearchcollectioningStrategy(
     this.webCrawler = webCrawler;
 }
 
-public override async Task<IEnumerable<JObject>> MapToAlgoliaJObjectsOrNull(IcollectionEventItemModel algoliaPageItem)
+public override async Task<IEnumerable<JObject>> MapToTypesenseObjectsOrNull(ICollectionEventItemModel typesensePageItem)
 {
     // ...
 

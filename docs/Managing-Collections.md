@@ -16,7 +16,7 @@ Fill out the search collection form, populating the fields with your custom valu
 - collectioned Languages - the collection will only include content in the selected languages
 - Channel Name - the collection will only be triggered by web page item creation or modication in the selected website channel
 - collectioning Strategy - the collectioning strategy specified in code during dependency registration of a custom collectioning strategies.
-  - If you want the default strategy to appear here, register it explicitly in `IServiceCollection.AddKenticoAlgolia()` method
+  - If you want the default strategy to appear here, it is registered automatically as `Default` by `AddKenticoTypesense()`
 
 Now, configure the web page paths and content types that the search collection depends on by clicking the Add New Path button
 or clicking an existing path in the table at the top of the collection configuration form.

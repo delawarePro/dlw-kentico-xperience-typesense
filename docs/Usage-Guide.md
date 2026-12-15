@@ -24,7 +24,7 @@ Future updates to collection will be tracked in the CI repository [unless they a
 
 ## Managing search collectiones
 
-See [Managing search collections](Managing-collectiones.md)
+See [Managing search collections](Managing-Collections.md)
 
 ## Search collection querying
 

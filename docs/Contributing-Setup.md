@@ -50,7 +50,7 @@ To run the Sample app Admin customization in development mode, add the following
 
 ```json
 "CMSAdminClientModuleSettings": {
-  "kentico-xperience-integrations-algolia": {
+  "delaware-xperience-integrations-typesense": {
     "Mode": "Proxy",
     "Port": 3009
   }
@@ -65,7 +65,7 @@ To run the Sample app Admin customization in development mode, add the following
    - `refactor/` - for restructuring of existing features
    - `fix/` - for bugfixes
 
-1. Run `dotnet format` against the `Kentico.Xperience.Algolia.sln` solution
+1. Run `dotnet format` against the `Kentico.Xperience.Typesense.sln` solution
 
    > use `dotnet: format` VS Code task.
 
