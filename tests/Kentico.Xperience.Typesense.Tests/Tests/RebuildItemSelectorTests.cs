@@ -1,3 +1,4 @@
+using Is = NUnit.Framework.Is;
 using Kentico.Xperience.Typesense.Collection;
 
 namespace Kentico.Xperience.Typesense.Tests.Tests;

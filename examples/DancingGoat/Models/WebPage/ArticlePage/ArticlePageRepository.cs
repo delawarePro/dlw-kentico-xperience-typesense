@@ -26,7 +26,7 @@ namespace DancingGoat.Models
         public ArticlePageRepository(
             IWebsiteChannelContext websiteChannelContext, 
             IContentQueryExecutor executor, 
-            IWebPageQueryResultMapper mapper, 
+            IContentQueryResultMapper mapper, 
             IProgressiveCache cache,
             IWebPageLinkedItemsDependencyAsyncRetriever webPageLinkedItemsDependencyRetriever)
             : base(websiteChannelContext, executor, mapper, cache)

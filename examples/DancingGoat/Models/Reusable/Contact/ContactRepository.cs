@@ -15,7 +15,7 @@ namespace DancingGoat.Models
     /// </summary>
     public class ContactRepository : ContentRepositoryBase
     {
-        public ContactRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IWebPageQueryResultMapper mapper, IProgressiveCache cache)
+        public ContactRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IContentQueryResultMapper mapper, IProgressiveCache cache)
             : base(websiteChannelContext, executor, mapper, cache)
         {
         }

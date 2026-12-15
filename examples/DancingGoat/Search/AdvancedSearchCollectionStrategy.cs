@@ -1,4 +1,5 @@
 ﻿using CMS.ContentEngine;
+using CMS.ContentEngine;
 using CMS.Websites;
 
 using DancingGoat.Models;
@@ -12,7 +13,7 @@ namespace DancingGoat.Search;
 
 public class AdvancedSearchCollectionStrategy : DefaultTypesenseCollectionStrategy
 {
-    private readonly IWebPageQueryResultMapper webPageMapper;
+    private readonly IContentQueryResultMapper webPageMapper;
     private readonly IContentQueryExecutor queryExecutor;
     private readonly WebScraperHtmlSanitizer htmlSanitizer;
     private readonly WebCrawlerService webCrawler;
@@ -20,7 +21,7 @@ public class AdvancedSearchCollectionStrategy : DefaultTypesenseCollectionStrate
     public const string INDEXED_WEBSITECHANNEL_NAME = "DancingGoatPages";
 
     public AdvancedSearchCollectionStrategy(
-        IWebPageQueryResultMapper webPageMapper,
+        IContentQueryResultMapper webPageMapper,
         IContentQueryExecutor queryExecutor,
         WebScraperHtmlSanitizer htmlSanitizer,
         WebCrawlerService webCrawler

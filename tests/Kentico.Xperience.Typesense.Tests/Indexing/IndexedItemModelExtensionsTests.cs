@@ -45,7 +45,7 @@ public class Tests : UnitTests
     [Test]
     public void IsCollectionedByCollection_Will_Return_False_When_The_Collection_Doesnt_Exist()
     {
-        var log = Substitute.For<EventLogService>();
+        var log = Substitute.For<IEventLogService>();
 
         var sut = GetDefaultCollectionEventWebPageItemModel();
 
@@ -55,7 +55,7 @@ public class Tests : UnitTests
     [Test]
     public void IsCollectionedByCollection_Will_Return_False_When_The_Matching_Collection_Has_No_Matching_ContentTypes()
     {
-        var log = Substitute.For<EventLogService>();
+        var log = Substitute.For<IEventLogService>();
 
         IEnumerable<TypesenseCollectionIncludedPath> paths = [new("/path") { ContentTypes = [new("contentType", "contentType")], Identifier = "1" }];
 
@@ -80,7 +80,7 @@ public class Tests : UnitTests
     [Test]
     public void IsCollectionedByCollection_Will_Return_False_When_The_Matching_Collection_Has_No_Matching_Paths()
     {
-        var log = Substitute.For<EventLogService>();
+        var log = Substitute.For<IEventLogService>();
         List<string> contentTypes = ["contentType"];
 
         IEnumerable<TypesenseCollectionIncludedPath> exactPaths = [new("/path") { ContentTypes = [new("contentType", "contentType")], Identifier = "1" }];
@@ -121,7 +121,7 @@ public class Tests : UnitTests
     [Test]
     public void IsCollectionedByCollection_Will_Return_True_When_The_Matching_Collection_Has_An_Exact_Path_Match()
     {
-        var log = Substitute.For<EventLogService>();
+        var log = Substitute.For<IEventLogService>();
         List<TypesenseCollectionContentType> contentTypes = [new("contentType", "contentType")];
 
         IEnumerable<TypesenseCollectionIncludedPath> exactPaths = [new("/path/abc/def") { ContentTypes = contentTypes, Identifier = "1" }];
