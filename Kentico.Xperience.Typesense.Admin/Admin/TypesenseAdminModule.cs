@@ -44,7 +44,7 @@ internal class TypesenseAdminModule : AdminModule
         installer = services.GetRequiredService<TypesenseModuleInstaller>();
         storageService = services.GetRequiredService<ITypesenseConfigurationKenticoStorageService>();
         installer.Install();
-        ApplicationEvents.PostStart.Execute += InitializeModule;
+        ApplicationEvents.Initialized.Execute += InitializeModule;
     }
 
     protected override void OnPreInit(ModulePreInitParameters parameters)
