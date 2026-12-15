@@ -6,58 +6,82 @@ This integration enables you to create [Typesense](https://typesense.org/) searc
 
 **Be aware that this integration has been developed by delaware consulting and is not an official Kentico product.**
 
-## Library Version Matrix
+## Packages
 
-| Xperience Version   | Library Version |
-| ------------------- | --------------- |
-| >= 29.0.0           | >= 4.1.0        |
-| 28.x                | >= 3.x          |
-| >= 26.2.0, < 27.0.0 | 2.x             |
+The integration ships as two NuGet packages. Install both in the web application.
+
+| Package | Purpose |
+| ------- | ------- |
+| `Delaware.Kentico.Xperience.Typesense` | Core library: Typesense client, collection strategies, indexing queue, and the services you register in `Program.cs`. |
+| `Delaware.Kentico.Xperience.Typesense.Admin` | Administration UI (the **Search** application) used to create, configure and rebuild collections. It references the core package. |
+
+Both packages are versioned together: always use the same version for the two.
+
+## Version Matrix
+
+| Xperience Version | Library Version |
+| ----------------- | --------------- |
+| 32.x              | >= 1.0.34       |
+| 31.x              | 1.0.33 and earlier |
+
+Library versions built for Xperience 31 do not work on Xperience 32 (`MissingFieldException` on `ApplicationEvents.PostStart` at startup).
 
 ## Dependencies
 
-- [ASP.NET Core 8.0](https://dotnet.microsoft.com/en-us/download)
-- [Xperience by Kentico](https://docs.xperience.io/xp/changelog)
-- [Typesense](https://typesense.org/docs/guide/)
--
+- [.NET 10](https://dotnet.microsoft.com/en-us/download)
+- [Xperience by Kentico](https://docs.xperience.io/xp/changelog) (see the version matrix)
+- A running [Typesense](https://typesense.org/docs/guide/) server. A local one can be started with [`typesense-docker-compose.yml`](typesense-docker-compose.yml).
 
 ## Package Installation
 
-Add the package to your application using the .NET CLI
+Add both packages to your web application using the .NET CLI:
 
 ```powershell
-dotnet add package Kentico.Xperience.Typesense
+dotnet add package Delaware.Kentico.Xperience.Typesense
+dotnet add package Delaware.Kentico.Xperience.Typesense.Admin
 ```
+
+If you use central package management, add both versions to `Directory.Packages.props` instead.
 
 ## Quick Start
 
-1. Add configuration from your Typesense account to the ASP.NET Core `appsettings.json` file:
+1. Add the Typesense connection to the ASP.NET Core `appsettings.json` file. All values are required, otherwise startup fails with "Typesense configuration is not valid":
 
    ```json
-    "CMSTypesenseSearch": {
-    "ApiKey": "<your collectioning API key>",
-    "Node": {
-      "Host": "<your typesense host (localhost)>",
-      "Port": <your typesense port (8108)>,
-      "Protocol": "<your typesense protocol (http)>"
-    }
-   },
+   "CMSTypesenseSearch": {
+     "ApiKey": "<your Typesense API key>",
+     "Node": {
+       "Host": "<your Typesense host, e.g. localhost>",
+       "Port": 8108,
+       "Protocol": "http"
+     }
+   }
    ```
 
-2. Define a custom `DefaultTypesenseCollectionStrategy` implementation to customize how content pages/content items are processed for the collection. See [`Custom-collection-strategy.md`](docs/Custom-collection-strategy.md)
-3. Add this library to the application services, registering your custom `DefaultTypesenseCollectionStrategy` and Typesense services
+2. Optionally, define a custom collection strategy to control how content is processed for the collection. See [`Custom-collection-strategy.md`](docs/Custom-collection-strategy.md).
+3. Register the library in `Program.cs`. The last argument selects the indexing queue: `true` for an in-memory queue, `false` for a SQL-backed queue.
 
    ```csharp
    // Program.cs
-   services.AddKenticoTypesense(configuration);
-   services.RegisterStrategy<GlobalTypesenseCollectionStrategy>("DefaultStrategy");
+   // Default strategy only
+   builder.Services.AddKenticoTypesense(builder.Configuration);
+
+   // or with your own strategies
+   builder.Services.AddKenticoTypesense(typesense =>
+   {
+       typesense.RegisterStrategy<MyCollectionStrategy>("MyStrategy");
+   }, builder.Configuration, useInMemoryQueue: false);
    ```
 
-4. Create an collection in Xperience's Administration within the Search application added by this library.
+   The Admin package needs no registration. Its module is discovered automatically at startup.
+4. Start the application. The first start creates the module classes in the database. See [Continuous Integration](docs/Usage-Guide.md#continuous-integration) if you use CI/CD.
+5. Create a collection in the Xperience administration, in the **Search** application added by the Admin package.
    ![Administration search edit form](/images/xperience-administration-search-collection-edit-form.jpg)
-5. Rebuild the collection in Xperience's Administration within the Search application added by this library.
-   ![Administration search edit form](/images/xperience-administration-search-collection-list.jpg)
-6. Display the results on your site with a Razor View 👍 .
+6. Rebuild the collection in the same application.
+   ![Administration search collection list](/images/xperience-administration-search-collection-list.jpg)
+7. Query the collection from your site, for example with a Razor view. See [`Search-collection-querying.md`](docs/Search-collection-querying.md).
+
+A complete working setup is in [`examples/DancingGoat`](examples/DancingGoat).
 
 ## Full Instructions
 
@@ -77,10 +101,16 @@ Distributed under the MIT License. See [`LICENSE.md`](LICENSE.md) for more infor
 
 We didn't provide support for this project, but you can submit an issue or a pull request. The feedbacks are welcome.
 
-## Create the new version of the package
+## Releasing a new version
 
-1. Edit the version prefix in Directory.Build.props
-2. `git commit -am "v1.0.25-beta-1"`
-3. `git push origin`
-4. `git tag v1.0.25-beta-1`
-5. `git push origin --tags`
+1. Edit `VersionPrefix` in `Directory.Build.props` (it applies to both packages).
+2. Open a pull request into `main` and merge it once CI is green.
+3. Tag the merge commit and push the tag:
+
+   ```powershell
+   git checkout main; git pull
+   git tag v1.0.35
+   git push origin v1.0.35
+   ```
+
+   The `Release` workflow (`.github/workflows/release.yml`) runs on `v*.*.*` tags. It builds, tests, packs both packages, publishes them to nuget.org and creates a GitHub Release.
