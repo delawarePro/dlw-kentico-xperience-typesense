@@ -34,12 +34,10 @@ namespace Samples.DancingGoat
         private IMemberInfoProvider memberInfoProvider;
         private IInfoProvider<ConsentAgreementInfo> consentAgreementInfoProvider;
         private IInfoProvider<BizFormInfo> bizFormInfoProvider;
-        private IInfoProvider<AccountContactInfo> accountContactInfoProvider;
         private IInfoProvider<SettingsKeyInfo> settingsKeyInfoProvider;
         private IInfoProvider<ActivityInfo> activityInfoProvider;
         private IInfoProvider<CountryInfo> countryInfoProvider;
         private IInfoProvider<StateInfo> stateInfoProvider;
-        private IInfoProvider<AccountInfo> accountInfoProvider;
 
 
         /// <summary>
@@ -61,12 +59,10 @@ namespace Samples.DancingGoat
             memberInfoProvider = Service.Resolve<IMemberInfoProvider>();
             consentAgreementInfoProvider = Service.Resolve<IInfoProvider<ConsentAgreementInfo>>();
             bizFormInfoProvider = Service.Resolve<IInfoProvider<BizFormInfo>>();
-            accountContactInfoProvider = Service.Resolve<IInfoProvider<AccountContactInfo>>();
             settingsKeyInfoProvider = Service.Resolve<IInfoProvider<SettingsKeyInfo>>();
             activityInfoProvider = Service.Resolve<IInfoProvider<ActivityInfo>>();
             countryInfoProvider = Service.Resolve<IInfoProvider<CountryInfo>>();
             stateInfoProvider = Service.Resolve<IInfoProvider<StateInfo>>();
-            accountInfoProvider = Service.Resolve<IInfoProvider<AccountInfo>>();
 
             InitializeSamples();
         }
@@ -104,10 +100,10 @@ namespace Samples.DancingGoat
             IdentityCollectorRegister.Instance.Add(new SampleMemberInfoIdentityCollector(memberInfoProvider));
 
             PersonalDataCollectorRegister.Instance.Add(new SampleContactDataCollector(activityInfoProvider, countryInfoProvider, stateInfoProvider, consentAgreementInfoProvider,
-                accountContactInfoProvider, accountInfoProvider, bizFormInfoProvider));
+                bizFormInfoProvider));
             PersonalDataCollectorRegister.Instance.Add(new SampleMemberDataCollector());
 
-            PersonalDataEraserRegister.Instance.Add(new SampleContactPersonalDataEraser(consentAgreementInfoProvider, bizFormInfoProvider, accountContactInfoProvider, contactInfoProvider));
+            PersonalDataEraserRegister.Instance.Add(new SampleContactPersonalDataEraser(consentAgreementInfoProvider, bizFormInfoProvider, contactInfoProvider));
             PersonalDataEraserRegister.Instance.Add(new SampleMemberPersonalDataEraser(memberInfoProvider));
 
             RegisterConsentRevokeHandler();
@@ -121,7 +117,7 @@ namespace Samples.DancingGoat
                 { "deleteActivities", true }
             };
 
-            new SampleContactPersonalDataEraser(consentAgreementInfoProvider, bizFormInfoProvider, accountContactInfoProvider, contactInfoProvider)
+            new SampleContactPersonalDataEraser(consentAgreementInfoProvider, bizFormInfoProvider, contactInfoProvider)
                     .Erase(new[] { contact }, configuration);
         }
 

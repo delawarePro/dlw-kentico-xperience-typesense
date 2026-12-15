@@ -22,7 +22,7 @@ namespace DancingGoat.Models
         /// <summary>
         /// Initializes new instance of <see cref="HomePageRepository"/>.
         /// </summary>
-        public HomePageRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IWebPageQueryResultMapper mapper, IProgressiveCache cache, IWebPageLinkedItemsDependencyAsyncRetriever webPageLinkedItemsDependencyRetriever)
+        public HomePageRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IContentQueryResultMapper mapper, IProgressiveCache cache, IWebPageLinkedItemsDependencyAsyncRetriever webPageLinkedItemsDependencyRetriever)
             : base(websiteChannelContext, executor, mapper, cache)
         {
             this.webPageLinkedItemsDependencyRetriever = webPageLinkedItemsDependencyRetriever;

@@ -21,7 +21,7 @@ namespace DancingGoat.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="CoffeeRepository"/> class that returns coffees.
         /// </summary>
-        public CoffeeRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IWebPageQueryResultMapper mapper, IProgressiveCache cache, ILinkedItemsDependencyRetriever linkedItemsDependencyRetriever)
+        public CoffeeRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IContentQueryResultMapper mapper, IProgressiveCache cache, ILinkedItemsDependencyRetriever linkedItemsDependencyRetriever)
             : base(websiteChannelContext, executor, mapper, cache)
         {
             this.linkedItemsDependencyRetriever = linkedItemsDependencyRetriever;

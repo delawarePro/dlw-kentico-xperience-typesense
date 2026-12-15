@@ -24,7 +24,7 @@ public class SimpleSearchResultModel : TypesenseSearchResultModel
 
 public class SimpleSearchCollectionStrategy : DefaultTypesenseCollectionStrategy
 {
-    private readonly IWebPageQueryResultMapper webPageMapper;
+    private readonly IContentQueryResultMapper webPageMapper;
     private readonly IContentQueryExecutor queryExecutor;
 
     public override async Task<ITypesenseCollectionSettings> GetTypesenseCollectionSettings(TypesenseCollection collection, bool enableNestedFields = false)
@@ -42,7 +42,7 @@ public class SimpleSearchCollectionStrategy : DefaultTypesenseCollectionStrategy
     }
 
     public SimpleSearchCollectionStrategy(
-        IWebPageQueryResultMapper webPageMapper,
+        IContentQueryResultMapper webPageMapper,
         IContentQueryExecutor queryExecutor
     )
     {

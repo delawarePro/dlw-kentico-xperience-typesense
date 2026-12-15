@@ -16,7 +16,7 @@ namespace DancingGoat.Models
         /// <summary>
         /// Initializes new instance of <see cref="ArticlesSectionRepository"/>.
         /// </summary>
-        public ArticlesSectionRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IWebPageQueryResultMapper mapper, IProgressiveCache cache)
+        public ArticlesSectionRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IContentQueryResultMapper mapper, IProgressiveCache cache)
             : base(websiteChannelContext, executor, mapper, cache)
         {
         }

@@ -39,7 +39,7 @@ public class SampleDataGeneratorApplication : OverviewPageBase
     private readonly IInfoProvider<ConsentInfo> consentInfoProvider;
     private readonly IInfoProvider<BizFormInfo> bizFormInfoProvider;
     private readonly IInfoProvider<ContactGroupInfo> contactGroupInfoProvider;
-    private readonly ISettingsKeyInfoProvider settingsKeyInfoProvider;
+    private readonly IInfoProvider<SettingsKeyInfo> settingsKeyInfoProvider;
     private readonly IInfoProvider<WebsiteChannelInfo> websiteChannelInfoProvider;
 
 
@@ -59,7 +59,7 @@ public class SampleDataGeneratorApplication : OverviewPageBase
         IInfoProvider<ConsentInfo> consentInfoProvider,
         IInfoProvider<BizFormInfo> bizFormInfoProvider,
         IInfoProvider<ContactGroupInfo> contactGroupInfoProvider,
-        ISettingsKeyInfoProvider settingsKeyInfoProvider,
+        IInfoProvider<SettingsKeyInfo> settingsKeyInfoProvider,
         IInfoProvider<WebsiteChannelInfo> websiteChannelInfoProvider)
     {
         this.formBuilderConfigurationSerializer = formBuilderConfigurationSerializer;
@@ -108,7 +108,7 @@ public class SampleDataGeneratorApplication : OverviewPageBase
 
     private void EnableDataProtectionSamples()
     {
-        var dataProtectionSamplesEnabledSettingsKey = settingsKeyInfoProvider.Get(DATA_PROTECTION_SETTINGS_KEY);
+        var dataProtectionSamplesEnabledSettingsKey = settingsKeyInfoProvider.Get().WhereEquals(nameof(SettingsKeyInfo.KeyName), DATA_PROTECTION_SETTINGS_KEY).FirstOrDefault();
         if (dataProtectionSamplesEnabledSettingsKey?.KeyValue.ToBoolean(false) ?? false)
         {
             return;

@@ -20,10 +20,10 @@ namespace DancingGoat.Models
 
 
         private readonly IContentQueryExecutor executor;
-        private readonly IWebPageQueryResultMapper mapper;
+        private readonly IContentQueryResultMapper mapper;
         private readonly IProgressiveCache cache;
 
-        public ContentRepositoryBase(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IWebPageQueryResultMapper mapper, IProgressiveCache cache)
+        public ContentRepositoryBase(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IContentQueryResultMapper mapper, IProgressiveCache cache)
         {
             WebsiteChannelContext = websiteChannelContext;
             this.executor = executor;

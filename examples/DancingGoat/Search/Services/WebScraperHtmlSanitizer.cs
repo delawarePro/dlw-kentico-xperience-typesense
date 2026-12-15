@@ -51,7 +51,7 @@ public class WebScraperHtmlSanitizer
         string textContent = body.TextContent;
 
         // Normalizes and trims whitespace characters
-        textContent = HTMLHelper.RegexHtmlToTextWhiteSpace.Replace(textContent, " ");
+        textContent = System.Text.RegularExpressions.Regex.Replace(textContent, @"\s+", " ");
         textContent = textContent.Trim();
 
         string title = doc.Head?.QuerySelector("title")?.TextContent ?? "";

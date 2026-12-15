@@ -22,7 +22,7 @@ namespace DancingGoat.Models
         public CafeRepository(
             IWebsiteChannelContext websiteChannelContext,
             IContentQueryExecutor executor,
-            IWebPageQueryResultMapper mapper,
+            IContentQueryResultMapper mapper,
             IProgressiveCache cache,
             ILinkedItemsDependencyAsyncRetriever linkedItemsDependencyRetriever)
             : base(websiteChannelContext, executor, mapper, cache)

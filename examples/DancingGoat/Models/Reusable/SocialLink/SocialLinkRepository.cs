@@ -19,7 +19,7 @@ namespace DancingGoat.Models
         private readonly ILinkedItemsDependencyRetriever linkedItemsDependencyRetriever;
 
 
-        public SocialLinkRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IWebPageQueryResultMapper mapper, IProgressiveCache cache, ILinkedItemsDependencyRetriever linkedItemsDependencyRetriever)
+        public SocialLinkRepository(IWebsiteChannelContext websiteChannelContext, IContentQueryExecutor executor, IContentQueryResultMapper mapper, IProgressiveCache cache, ILinkedItemsDependencyRetriever linkedItemsDependencyRetriever)
             : base(websiteChannelContext, executor, mapper, cache)
         {
             this.linkedItemsDependencyRetriever = linkedItemsDependencyRetriever;
